@@ -1,0 +1,399 @@
+.agentRoot {
+  --bg: #131314;
+  --surface: #1e1f20;
+  --surface-hover: #282a2c;
+  --user-bubble: #282a2c;
+  --text: #e3e3e3;
+  --text-muted: #9aa0a6;
+  --text-soft: #c4c7c5;
+  --border: #2f3133;
+  --accent: #a8c7fa;
+  --accent-ink: #062e6f;
+  --grad: linear-gradient(90deg, #4f8df5 0%, #9b72cb 50%, #d96570 100%);
+  --font: var(--font-google-sans), "Google Sans", "Google Sans Text", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-width: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+}
+
+.agentRoot button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 0;
+  flex: none;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-soft);
+  letter-spacing: 0.1px;
+}
+
+.newChat {
+  background: none;
+  border: 0;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+}
+
+.chatting .newChat {
+  visibility: visible;
+}
+
+.newChat:hover {
+  background: var(--surface-hover);
+}
+
+/* ---------- Scroll area ---------- */
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.column {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Welcome (empty state) ---------- */
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 8vh;
+}
+
+.welcome h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 6px;
+}
+
+.welcome p {
+  margin-top: 8px;
+  font-size: clamp(18px, 3vw, 24px);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.chatting .welcome {
+  display: none;
+}
+
+/* ---------- Messages ---------- */
+.messages {
+  display: none;
+  padding-top: 8px;
+  padding-bottom: 32px;
+}
+
+.chatting .messages {
+  display: block;
+}
+
+.msg {
+  display: flex;
+  margin: 24px 0;
+}
+
+.msgUser {
+  justify-content: flex-end;
+}
+
+.msgAgent {
+  justify-content: flex-start;
+}
+
+.msgUser .msgBody {
+  background: var(--user-bubble);
+  padding: 12px 20px;
+  border-radius: 24px 24px 6px 24px;
+  max-width: 80%;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msgAgent .msgBody {
+  max-width: 100%;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Thinking loader ---------- */
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.loader {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: visible;
+}
+
+.orbit {
+  transform-origin: 16px 16px;
+  animation: spin 1.6s linear infinite;
+}
+
+.orbit2 {
+  transform-origin: 16px 16px;
+  animation: spin 2.4s linear infinite reverse;
+}
+
+.core {
+  transform-origin: 16px 16px;
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.7) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.15) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+.statusText {
+  font-size: 15px;
+  background: linear-gradient(90deg, var(--text-muted) 0%, var(--text) 45%, var(--text-muted) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite, swapIn 0.35s ease-out;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Composer ---------- */
+.composerWrap {
+  display: block;
+  width: 100%;
+  flex: none;
+  padding: 8px 24px 20px;
+}
+
+.composerInner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 10px 10px 10px 24px;
+  transition: background 0.15s;
+}
+
+.composer:focus-within {
+  background: var(--surface-hover);
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  resize: none;
+  overflow-y: hidden;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  padding: 9px 0;
+  max-height: 200px;
+}
+
+.composer textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.composer textarea:focus-visible {
+  outline: none;
+}
+
+.send {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s, background 0.15s;
+}
+
+.send:hover:not(:disabled) {
+  background: #bed6fb;
+}
+
+.send:disabled {
+  background: var(--accent);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.send:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.send svg {
+  width: 22px;
+  height: 22px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.chatting .chips {
+  display: none;
+}
+
+.chip {
+  background: var(--surface);
+  border: 0;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.chip:hover {
+  background: var(--surface-hover);
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbit2,
+  .core,
+  .statusText {
+    animation: none;
+  }
+  .statusText {
+    color: var(--text-muted);
+    background: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .agentRoot {
+    height: calc(100dvh - 61px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+  .column {
+    padding: 0 16px;
+  }
+  .composerWrap {
+    padding: 8px 12px 14px;
+  }
+}
